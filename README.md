@@ -203,7 +203,7 @@ module.exports = {
 
 ## TypeScript
 
-This style guide provides multiple TypeScript configs. These configs correlate to the LTS Node.js versions, providing the appropriate `lib`, `module`, `target`, and `moduleResolution` settings for each version. The following configs are available:
+This style guide provides multiple TypeScript configs. These configs correspond to the LTS Node.js versions, providing the appropriate `lib`, `module`, `target`, and `moduleResolution` settings for each version. The following configs are available:
 
 | Node.js Version | TypeScript Config                           |
 | --------------- | ------------------------------------------- |
