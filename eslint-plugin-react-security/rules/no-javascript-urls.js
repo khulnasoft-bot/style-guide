@@ -20,7 +20,7 @@ const isJavaScriptURL = (value) => {
     .replace(/[-\u0020]/g, '')
     .toLowerCase();
   // eslint-disable-next-line no-script-url -- protocol prefix being detected, not navigated to
-  return normalized.startsWith('javascript:');
+  return normalized.startsWith('javascript:'); // lgtm[js/incomplete-url-scheme-check] -- this rule intentionally targets only the javascript: scheme
 };
 
 const getStaticStringValue = (attribute) => {
