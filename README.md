@@ -236,3 +236,39 @@ To use the shared TypeScript config, set the following in `tsconfig.json`.
 ```
 
 The base TypeScript config is also available as [`@khulnasoft/style-guide/typescript`](./typescript/tsconfig.base.json) which only specifies a set of general rules. You should inherit from this file when setting custom `lib`, `module`, `target`, and `moduleResolution` settings.
+
+## Testing strategy
+
+This repository tests the quality tooling itself, not only the applications
+that consume it. The following cases are covered by the checks in
+`package.json`:
+
+| Test                     | Expected result    | Verified by      |
+| ------------------------ | ------------------ | ---------------- |
+| Valid TypeScript fixture | Pass               | `pnpm typecheck` |
+| Unused variable          | Fail               | `pnpm test`      |
+| Explicit unsafe `any`    | Fail               | `pnpm test`      |
+| Floating promise         | Fail               | `pnpm test`      |
+| Missing return           | Fail               | `pnpm test`      |
+| Invalid type assertion   | Fail               | `pnpm typecheck` |
+| Missing invariant        | Fail               | `pnpm test`      |
+| Invalid import boundary  | Fail               | `pnpm test`      |
+| Circular dependency      | Fail               | `pnpm test`      |
+| React security issue     | Fail               | `pnpm test`      |
+| Formatting violation     | Fail               | `pnpm test`      |
+| Valid assertion          | Pass               | `pnpm test`      |
+| Failed assertion         | Expected exception | `pnpm test`      |
+
+- `pnpm typecheck` compiles a fixture (`scripts/fixtures/typecheck.ts`)
+  against every published `tsconfig`, so a broken `extends` chain or invalid
+  compiler option fails the build. Fixtures in
+  `scripts/fixtures/typecheck-failures/` must fail compilation (e.g. an
+  impossible type assertion).
+- `pnpm test` verifies the package contract (`scripts/verify-package.js`)
+  and runs fixture-based rule checks (`scripts/verify-fixtures.js`): files in
+  `scripts/fixtures/eslint/` are linted with the shipped ESLint configs and
+  must report the expected ruleIds, `valid.ts` must lint cleanly, and
+  `formatting-violation.js` must fail `prettier --check`.
+- `pnpm lint` and `pnpm format:check` dogfood the ESLint and Prettier configs
+  against this repository's own source. The fixtures directory is excluded
+  from both, since its contents intentionally violate the configs.

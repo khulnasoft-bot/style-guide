@@ -44,13 +44,15 @@
   ],
   "scripts": {
     "clean": "rm -rf node_modules .turbo .cache",
+    "commitlint": "commitlint",
     "format": "prettier -w .",
     "format:check": "prettier --check .",
     "lint": "eslint .",
     "lint:strict": "eslint --max-warnings=0 .",
     "prepare": "husky install",
     "release": "semantic-release",
-    "typecheck": "tsc -p typescript/tsconfig.base.json --noEmit"
+    "test": "node scripts/verify-package.js && node scripts/verify-fixtures.js && node --test eslint-plugin-react-security/tests/lib/rules/*.test.js",
+    "typecheck": "node scripts/typecheck.js"
   },
   "lint-staged": {
     "*": [
