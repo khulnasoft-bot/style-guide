@@ -25,7 +25,6 @@
     ".": "./index.js",
     "./eslint": "./eslint/index.js",
     "./eslint/*": "./eslint/*.js",
-    "./eslint/flat": "./eslint/flat.js",
     "./prettier": "./prettier/index.js",
     "./typescript": "./typescript/tsconfig.base.json",
     "./typescript/node16": "./typescript/tsconfig.node16.json",

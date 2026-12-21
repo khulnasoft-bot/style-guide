@@ -71,6 +71,10 @@ To use the shared Prettier config, set the following in `package.json`.
 
 This ESLint config is designed to be composable.
 
+All configs are also exposed programmatically via
+`@khulnasoft/style-guide/eslint`, e.g.
+`require('@khulnasoft/style-guide/eslint').react`.
+
 The following base configs are available. You can use one or both of these
 configs, but they should always be first in `extends`:
 
