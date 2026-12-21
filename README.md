@@ -94,6 +94,10 @@ The following additional configs are available:
 - `@khulnasoft/style-guide/eslint/typescript` (requires `typescript` to be installed and [additional configuration](#configuring-eslint-for-typescript))
 - `@khulnasoft/style-guide/eslint/vitest`
 
+The React config also enables `eslint-plugin-react-security`'s recommended
+rules, which flag `ref` props, `javascript:` URLs, `ReactDOM.findDOMNode()`,
+and `dangerouslySetInnerHTML`.
+
 > You'll need to use `require.resolve` to provide ESLint with absolute paths,
 > due to an issue around ESLint config resolution (see
 > [eslint/eslint#9188](https://github.com/eslint/eslint/issues/9188)).

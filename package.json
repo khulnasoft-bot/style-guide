@@ -74,6 +74,7 @@
     "eslint-plugin-playwright": "^1.5.2",
     "eslint-plugin-react": "^7.34.0",
     "eslint-plugin-react-hooks": "^4.6.0",
+    "eslint-plugin-react-security": "^1.0.0",
     "eslint-plugin-testing-library": "^6.2.0",
     "eslint-plugin-tsdoc": "^0.2.17",
     "eslint-plugin-vitest": "^0.3.22",
@@ -126,6 +127,7 @@
   },
   "pnpm": {
     "overrides": {
+      "eslint-plugin-react-security": "link:./eslint-plugin-react-security",
       "braces@<3.0.3": "3.0.3",
       "micromatch@<4.0.8": "4.0.8",
       "@babel/runtime@<7.26.10": "7.26.10",
