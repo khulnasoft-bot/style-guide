@@ -211,6 +211,14 @@ This style guide provides multiple TypeScript configs. These configs correspond 
 | v18             | `@khulnasoft/style-guide/typescript/node18` |
 | v20             | `@khulnasoft/style-guide/typescript/node20` |
 
+The following framework configs are also available:
+
+| Framework | TypeScript Config                          |
+| --------- | ------------------------------------------ |
+| React     | `@khulnasoft/style-guide/typescript/react` |
+| Vite      | `@khulnasoft/style-guide/typescript/vite`  |
+| Next.js   | `@khulnasoft/style-guide/typescript/next`  |
+
 To use the shared TypeScript config, set the following in `tsconfig.json`.
 
 ```json
